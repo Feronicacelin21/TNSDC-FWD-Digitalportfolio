@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Computer Science Student Portfolio</title>
+  <style>
+    /* === CSS Styling === */
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f2f5;
+      margin: 0;
+      color: #333;
+    }
+
+    header {
+      background-color: #1f2937;
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    nav {
+      background-color: #374151;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 1rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      max-width: 1000px;
+      margin: auto;
+      padding: 2rem 1rem;
+    }
+
+    h2 {
+      color: #1f2937;
+      margin-bottom: 1rem;
+    }
+
+    .about-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .about-container img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #2563eb;
+    }
+
+    .about-text {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .project {
+      background-color: white;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    form {
+      background-color: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.75rem;
+      margin: 0.5rem 0 1rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      background-color: #2563eb;
+      color: white;
+      padding: 0.7rem 1.2rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #1d4ed8;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background-color: #1f2937;
+      color: white;
+    }
+
+    .message {
+      margin-top: 1rem;
+      color: green;
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+      }
+
+      .about-container {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- === HTML Content === -->
+
+  <header>
+    <h1>Feronica Celin A.</h1>
+    <p>Computer Science Student | Aspiring Software Developer</p>
+  </header>
+
+  <nav>
+    <a href="#about">About Me</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="about-container">
+      <!-- 👇 Replace with your real photo if needed -->
+      <img src="C:\Users\FRANKLIN\OneDrive\Pictures\fc pic2.jpg" alt="Profile Photo" />
+      <div class="about-text">
+        <p>
+          Hello! I'm Feronica Celin, a Computer Science student who loves solving problems through code. 
+          I'm passionate about web development, algorithms, and building software that matters. 
+          I'm currently exploring front-end technologies and looking for internship opportunities.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <div class="project">
+      <h3>Web Development </h3>
+      <p>A web application to store and manage student records using HTML, CSS, JS, and PHP.</p>
+    </div>
+
+    <div class="project">
+      <h3>Chat App</h3>
+      <p>Built a real-time chat app using Firebase and JavaScript for fast messaging between users.</p>
+    </div>
+
+    <div class="project">
+      <h3>Weather App</h3>
+      <p>Shows live weather using OpenWeatherMap API and JavaScript based on user's location.</p>
+    </div>
+
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form id="contactForm">
+      <label for="name">Name:</label>
+      <input type="text" id="name" required />
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" required />
+
+      <label for="message">Message:</label>
+      <textarea id="message" rows="5" required></textarea>
+
+      <button type="submit">✅Send Message</button>
+      <p class="message" id="responseMessage"></p>
+    </form>
+  </section>
+
+  <footer>
+    &copy; 2025 Feronica Celin. All rights reserved.
+  </footer>
+
+  <!-- === JavaScript === -->
+  <script>
+    const form = document.getElementById("contactForm");
+    const responseMessage = document.getElementById("responseMessage");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !email || !message) {
+        responseMessage.style.color = "red";
+        responseMessage.textContent = "Please fill in all fields.";
+        return;
+      }
+
+      // Simulated message sending
+      responseMessage.style.color = "green";
+      responseMessage.textContent = "Your message has been sent successfully!";
+
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
